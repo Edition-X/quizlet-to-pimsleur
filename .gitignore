@@ -1,0 +1,26 @@
+# Byte-compiled / packaging
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Test / lint caches
+.pytest_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+
+# Generated audio (the committed demo lives in samples/, force-added)
+*.mp3
+*.aiff
+*.wav
+
+# Personal flashcard decks — keep local, don't publish
+/decks/
+
+# macOS
+.DS_Store

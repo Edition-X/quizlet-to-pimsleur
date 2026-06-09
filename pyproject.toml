@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quizlet-to-pimsleur"
+version = "0.1.0"
+description = "Turn Quizlet flashcards into Pimsleur-style spaced-repetition language audio (MP3)."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Daniel Kelly" }]
+keywords = [
+    "language-learning",
+    "pimsleur",
+    "text-to-speech",
+    "spanish",
+    "flashcards",
+    "quizlet",
+    "spaced-repetition",
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: MacOS",
+    "Topic :: Education",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+]
+dependencies = [
+    "pydub>=0.25.1",
+    "gTTS>=2.5.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.5"]
+
+[project.scripts]
+pimsleur = "pimsleur.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Edition-X/quizlet-to-pimsleur"
+Issues = "https://github.com/Edition-X/quizlet-to-pimsleur/issues"
+
+[tool.setuptools]
+packages = ["pimsleur"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+ignore = ["E501"]  # wrapping is handled by the formatter
